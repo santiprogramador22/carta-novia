@@ -24,12 +24,10 @@ const ALBUM_ITEMS = [
   {
     type: "image",
     src: "assets/fotos/foto1.jpg",
-    comment: "" // Escribe aquí tu comentario sobre esta foto
   },
   {
     type: "video",
     src: "assets/videos/video1.mp4",
-    comment: "" // Escribe aquí tu comentario sobre este video
   }
 ];
 
@@ -222,17 +220,14 @@ ALBUM_ITEMS.forEach((item, index) => {
   } else {
     const img = document.createElement("img");
     img.src = item.src;
-    img.alt = item.comment || `Recuerdo ${index + 1}`;
+    img.alt = `Recuerdo ${index + 1}`;
     img.loading = "lazy";
     mediaWrap.appendChild(img);
   }
 
-  const caption = document.createElement("p");
-  caption.className = "album-caption";
-  caption.textContent = item.comment;
+
 
   card.appendChild(mediaWrap);
-  card.appendChild(caption);
 
   card.addEventListener("click", () => openLightbox(index));
   albumTrack.appendChild(card);
@@ -258,7 +253,7 @@ function renderLightbox() {
     lightboxMedia.appendChild(img);
   }
 
-  lightboxCaption.textContent = item.comment || "";
+
   lightboxIndex.textContent = `${currentAlbumIndex + 1} / ${ALBUM_ITEMS.length}`;
 }
 
