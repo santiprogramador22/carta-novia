@@ -16,19 +16,7 @@ const START_DATE = new Date(2026, 5, 1, 0, 0, 0);
 //      comment: "Nuestra primera tarde juntos."
 //    }
 const ALBUM_ITEMS = [
-  {
-    type: "image",
-    src: "assets/fotos/foto1.jpg",
-    comment: "" // Escribe aquí tu comentario sobre esta foto
-  },
-  {
-    type: "image",
-    src: "assets/fotos/foto1.jpg",
-  },
-  {
-    type: "video",
-    src: "assets/videos/video1.mp4",
-  }
+  
 ];
 
 // 3. Playlist (.flac locales)
