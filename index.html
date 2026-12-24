@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi chiquita preciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Capa ambiental: aquí script.js inyecta pétalos de tulipanes, girasoles y lirios rosas -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Intro: girasol que se abre al entrar -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="Bienvenida">
+    <div class="intro-content">
+      <div class="sunflower" id="sunflower" tabindex="0" role="button" aria-label="Abrir carta">
+        <div class="sunflower-petals" id="sunflowerPetals"></div>
+        <div class="sunflower-center"></div>
+      </div>
+      <!-- Ejemplo: cambia el texto si quieres otro mensaje de entrada -->
+      <p class="intro-hint" id="introHint">Toca el girasol para contemplar tan hermosa carta</p>
+    </div>
+  </div>
+
+  <main class="page-wrapper" id="mainContent">
+    <!-- Cabecera y contador en vivo -->
+    <header class="hero reveal">
+      <!-- Ejemplo: <p class="hero-kicker">Desde el 1 de junio de 2026</p> -->
+      <p class="hero-kicker">Desde el 1 de junio</p>
+      <!-- Ejemplo: <h1 class="hero-title">Para Sofía</h1> -->
+      <h1 class="hero-title">Para mi chiquita preciosa</h1>
+
+      <div class="counter-card" id="timeCounter" aria-label="Tiempo juntos desde el 1 de junio">
+        <p class="counter-label">Caminando en el amor mutuo tenemos:</p>
+        <div class="counter-grid">
+          <div class="counter-item">
+            <span class="counter-num" id="cntDays">0</span>
+            <span class="counter-unit">días</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-num" id="cntHours">00</span>
+            <span class="counter-unit">horas</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-num" id="cntMinutes">00</span>
+            <span class="counter-unit">min</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-num" id="cntSeconds">00</span>
+            <span class="counter-unit">seg</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- GRAN CARTA (Encabezados, párrafos, poemas y reflexiones) -->
+    <section class="letter-section" id="carta">
+      <article class="letter-body">
+        <!-- =========================================================
+             GUÍA RÁPIDA PARA EDITAR TU CARTA:
+             - <h3 class="letter-heading reveal">...</h3>  -> Encabezado en rosa pastel por bloque
+             - <p class="reveal">...</p>                  -> Párrafo normal de prosa
+             - <blockquote class="poem reveal">...</blockquote> -> Poema (usa <br> para cortes de verso)
+             - <div class="reflection reveal">...</div>    -> Reflexión con franja lateral
+             - <div class="divider reveal">✦</div>          -> Separador decorativo
+             Borra cualquier bloque que no vayas a usar para evitar huecos.
+             ========================================================= -->
+
+        <h3 class="letter-heading reveal">Oración</h3>
+        <p class="reveal">
+          Primeramente, deseo empezar con esta oración: ¡Oh Dios!, gracias por darme tan hermosa mujer, bendice todos sus caminos y anhelos. Te pido la bendigas y sanes de todo mal, sea físico, sea espiritual; tú que obras a través de todas las causas segundas, haz tu santa voluntad. ¡Ay Dios de mí! Porque peque contra ti y contra mi novia con impurezas sexuales; te pido que con las santas confesiones cada vez más nos acerquemos a ti con sinceridad y arrepentimiento para que tu amor nos transforme verdaderamente y seamos unos excelentes novios y prontamente esposos. Dios te pido que en cada momento difícil que ella esté, pueda actuar con sabiduría y amor tuyo, para que con recta razón haga tu obrar santo y correctamente justo. Dios verdadero de Dios verdadero, principio supereminente, dígnate infundir sobre las tinieblas en las que nacimos ella y yo un rayo de tu claridad, apartando de nosotros la doble oscuridad en la que hemos nacido, a saber, el pecado y la ignorancia. Dios bendice nuestro noviazgo para que alcancemos la santidad siempre en cada paso, y que cada que pequemos tengamos esa contrición perfecta para confesarnos y estar contigo, porque cada caída siempre será un aprendizaje nuevo. Gracias Dios por ella nuevamente, pues, ella al llegar a mi vida me ha dado demasiado que descubrir y contemplar del amor mutuo que nos hemos dado, que nuestro amor refleje esa entrega fiel de Jesucristo a nosotros su iglesia, para que, cuando nos casemos, seamos excelentes esposos y padres. Te amamos Dios con todo el corazón. En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.
+        </p>
+
+        <div class="divider reveal">✦</div>
+
+        <h3 class="letter-heading reveal">Historia sobre esta carta y cúando fue que la hice</h3>
+        <p class="reveal">
+          Sobre esta carta puedo decir que tuve bastante inspiración por saber que te encantan mis detalles más que cualquier cosa material. Puedo decir que para hacer la estructura y todo lo demás use Gemini y DeepSeek, PEEERO todo lo escrito y la inspiración de cada detalle de la página es propio mío: tanto los estilos, girasol, colores, etc. Amorchito, esta carta la empecé el mediodía del 23/12/2026 (para cuando veas esto ya pasaron como dos días jejej), con esto sabrás el porqué no te respondía tanto ni hablaba tanto en el 23.
+        </p>
+
+        <p class="reveal">
+          Las herramientas que usé para esta carta fueron: Gemini, DeepSeek, Obsidian. Gemini para hacer la base de la página, la cual contiene HTML, CSS y JavaScript (exceptuando los assets que son las imágenes, videos, etc.); DeepSeek porque Gemini (la versión gratuita que todos tenemos que es un modelo distinto del especializado de código) te puede hacer todo superhermoso, pero no está dedicado para código, en cambio, DeepSeek si entonces es mejor porque yo hago la base con Gemini y luego con DeepSeek corrijo todos los errores; Obsidian lo usé para escribir todos los textos aquí presentes porque se me hace más legible y cómodo escribir texto en Obsidian (tomador de notas) por el hecho de que también tiene corrector jsjsj porque yo escribo rápido para expresarme y me como signos ortográficos. Estas no son más que herramientas, y repito, herramientas de mi amor e intelecto para poder expresar y demostrar todo lo que siento hacia ti. 🤍
+        </p>
+
+        <p class="reveal">
+          La verdad que esta carta me salió del corazón entregártela el 25 de diciembre porque es un buen regalo de todo mi ser, así como los Reyes Magos dieron ofrendas al niño Dios, así te ofrendo yo esta carta que expresa todo el amor que tengo hacia ti. 🤍
+        </p>
+
+        <div class="divider reveal">✦</div>
+
+        <h3 class="letter-heading reveal">Sobre nuestro inicio</h3>
+        <p class="reveal">
+          Ay, ya me puse sentimental con esto 😭.
+        </p>
+        <p class="reveal">
+          Recuerdo que la primera vez que te vi en la iglesia fue cuando empecé en Pastoral Juvenil. Estaba yo allí, en la ignorancia de no saber que tú serias el amor de mi vida, simplemente te veía y te veía como una más, aunque no es cierto del todo, pues tu forma de ser me pareció «extraña» al principio (pero del buen sentido) porque me cautivabas un poquito cada vez más. Algo que quería decir antes de continuar es que me pareció gracioso cuando te vi las tetas inconscientemente (no fue apropósito) en la charla del sacerdote, de Margarita creo, sobre las comunidades cristianas JSJSJSJASJAJSJAS. Continuo. Poco a poco con el tiempo me fui dando cuenta que de verdad me estaba enamorando de ti; al principio pensé que solo eran inventos o tentaciones, inclusive me negaba a mí mismo eso y pensé que eran tentaciones, pero me di cuenta de que era todo lo contrario porque contigo si sentía algo seriamente verdadero; la verdad me cautivaste bastante con tu forma de ser desde el inicio: tu sonrisa, tu mirada, nuestras risas sin sentido (cuando tenía ganas de reírme sirviendo en el altar, ¿recuerdas? JSJSJSJSJ), nuestros abrazos que de la nada escalaban a ser muy largos (ya eso era más que amistad jsjs); al final luego de todo eso decidí dar el paso y seguir hablando contigo, pues lo hice principalmente porque me atraías (me atraías sintiendo yo esa atracción de mi ser hacia ti aunque no lo identificaba como algo más que amistad cuando esa fuerza de atracción ya era más que eso) y bueno, se dio que a la final si nos queríamos el uno al otro y mutuamente decidimos dar el paso. Creo que ya puedes saber el desenlace de todo y lo hermoso que fue, quería contarte aquí sobre nuestro inicio y como te observaba JSJSJ.
+        </p>
+
+        <div class="divider reveal">✦</div>
+        
+        <h3 class="letter-heading reveal">Sobre tus inseguridades</h3>
+
+        <p class="reveal">
+          Ay amor mío, puedo hablar muchas cosas buenas sobre esto. Al principio vi que eras insegura, en aspectos cuáles ya conoces; pero yo me dije a mí mismo: «No, yo no permitiré que se vea y se sienta así sabiendo yo lo hermosa que es ella». Así que decidí desde los más pequeños: mis detalles, mis halagos, mis charlas; darte a demostrar en eso que en realidad eres una hermosa mujer y que es normal tener errores y demás, pues eso nos hace humanos, pero lo verdaderamente hermoso es cuando decides no hacerle caso a los malos pensamientos y decidir siempre ser constante en tus errores para vencerlos (cosa que estás haciendo bien), la verdadera belleza no es la meramente material ni la meramente espiritual, la verdadera belleza es lo que somos completamente: Seres humanos, una unidad sustancial de cuerpo y alma. «La belleza espiritual es infinitamente superior a la belleza»: Y esto se expresa así porque una vez conoces a cada persona completamente, puedes contemplar en ella esa perfección y ese «Hagamos al hombre a nuestra imagen y semejanza». Por todo esto, y mucho más, te amo siempre y para siempre mi vida; la verdad, me sorprendiste día a día desde el 1 de junio por como pudiste enfrentar tus inseguridades y hacerle caso a la verdad. 🤍
+        </p>
+
+        <h3 class="letter-heading reveal">Sobre mis perdones</h3>
+
+        <p class="reveal">
+          Esta sección, mi vida, la pongo antes de la principal, la cual es sobre mi admiración a toda tu belleza (todo de ti, perfecciones e imperfecciones).
+        </p>
+
+        <p class="reveal">
+          Perdón mi vida por todas las veces que te he fallado, que sin darme cuenta, falte al amor de mi vida; perdón por todas esas veces que sin darme cuenta te descuide, sin darme cuenta te hice sentir mal; perdón por todas esas ocasiones en las que te llevé al pecado; perdón por acceder al pecado cuando me incitabas en tu lujuria; perdón por cada cosa mala que hice contra ti. De todo corazón son mis sinceras aclamaciones de misericordia hacia ti mi amor, en especial los son hacia Dios, hacia Dios por haber hecho algún daño físico o espiritual a tan hermosa flor.
+        </p>
+
+        <p class="reveal">
+          Sé que me perdonas, esta sección la hice para que veas que reconozco toda cosa mala que como humano hice, pero es parte de ser humano, por todo esto te pido disculpas.
+        </p>
+
+        <p class="reveal">
+          <strong>Ahora sí, entramos a lo que esperas JSJSJSJS...</strong>
+        </p>
+
+        <div class="divider reveal">✦</div>
+
+        <h3 class="letter-heading reveal">Te amo completamente</h3>
+        
+        <p class="reveal">
+          ¡Ay amor mío!, ¡Cuanto te amo! No importa donde esté, allí estaré pensando en ti. Amo tu dulce y calmada mirada, esos ojos que me llenan de alegría en cuanto los veo, y por los cuales, con solo verme, haces que cada día se avive más esta llama de tan ardiente amor; Amo esos cachetes tan hermosos que tienes, te daría mil besitos en tus hermosos cachetes, para que sientas ese amor tan profundo que siento en ti y esa emoción al contemplar esos radiantes y espléndidos cachetitos; Amo tu bella nariz, sé muy bien, que esa hermosa nariz debe de ser contemplada, porque todo de ti es contemplable por lo grandiosamente hermosa que eres; Dulces y cálidos labios, cuanto los amo, al verlos provocan en mí todo sentimiento de emoción, y que al serte besada, podemos sentir cuan grandioso y ardiente amor; Tus cejas son tan lindas, todo me encanta de ellas, con ellas puedes expresarte como deseas y también demostrar tu hermoso amor; Qué hermosas orejas, las cuales te permiten escuchar mis dulces caricias del alma, que bellos y perfectos son, ¡Cuanto las amo!; No puedo pasar otro rincón de ti sin antes mencionar a esa hermosa lengua que me llena de alegría, primera vez que con una lengua puedo sentir esa expresión juguetona y pura al mismo tiempo. Qué preciosa espalda tienes, mi vida, que cada que toco me deslumbró en tan grandiosa belleza, bendita sea tu espalda y todo tu cuerpo; Tus senos, ¡Ay que hermosos senos!, me encanta el color de tus pezones, la suavidad que posee cada uno de tus senos, lo cálidos que son, los tranquilos que son, los benditos que son y el tamaño tan perfecto que poseen, todo es deslúmbrate y tan hermoso que ha de ser guardado para el momento sagrado del santo matrimonio, para que no sea profanado por Satanás y su lujuria, en ellos contemplo hermosura completamente, de los cuales un día nuestros hijos beberán el dulce néctar que les proporciona alimento vital; Amo completamente, y digo, completamente, ese grandioso estómago y ombligo que posees, todo de él lo amo, podría besarlo hasta la eternidad, y nunca me cansaría, porque de allí también bendigo a tan luciente vientre, del cual se podrá hacer juntos el gran milagro de traer una vida al mundo por la gracia de Dios; Bendigo completamente tus nalgas, esas nalgas me volverán santo cuando nos casemos, porque si algo ama Dios, es que los esposos estén muy unidos sexualmente, porque es la entrega total del uno al otro, y amo su tamaño y figura, todo es perfecto y lo amo tal cual es; Amo totalmente a esos hermosos labios, y sí... me refiero a tu hermosa vulva, de la cual puedo contemplar tan grandiosa creación de Dios, pues por ella da el paso a tu grandiosa vagina por la cual estaremos fielmente unidos cumpliendo con lo que Dios quiso e hizo bueno; Amo tus piernas, son demasiado suaves, y bastante hermosas, ¡Las amo completamente!; amo tus pies, son hermosos tus pies, no importa como estén, realmente lo son por ser tuyos, los amo, huelan bien o mal, los amo completamente. 
+        </p>
+
+        <p class="reveal">
+          Te pude dar una demostración pequeña sobre todo mi amor hacia cada rincón de tu piel, porque mi amor es tan grande que no puede ser abarcado completamente en estas palabras. Ahora sí pasaré a tu faz espiritual:
+        </p>
+
+        <p class="reveal">
+          Amo tu carácter, pues con él me enseñas de manera correcta a identificar mi propia ignorancia y pecado, contemplo en ese carácter las ganas verdaderas que me tienes como hermoso novio que soy; Qué dulce es tu empatía, que con ella tienes el don de lágrimas y del sentir al otro verdaderamente, puede que las pasiones desordenadas a veces la apaguen, pero sigue allí, esperando a ser sacada porque es verdadera bendición de Dios; Amo tu valentía, porque aunque sientas que no eres capaz, Dios apaga esas pasiones inmundas y bajas, para darte a entender tu verdadero propósito y el ser valiente como Cristo lo fue en su pasión y lo es; Son tantas las cosas que amo de ti en tu faz espiritual que podría decirlo así: Qué hermosa es tu dulzura que me llena de alegría; Qué hermosa es tus ganas de alabar y amar a Dios; Qué hermosa es tu perseverancia, que a pesar dé a veces pensar que todo saldrá mal, tú por Dios continuas allí, y vale totalmente la pena; Amo completamente tus imperfecciones porque son de ti y es normal tenerlas como seres humanos, al contemplarte completamente como eres puedo descubrir en ti esas ganas de ser mejor cada día, me siento superorgulloso de lo que estás construyendo; linda y hermosa es tu personalidad, cautivadora tu forma de hablar también, que me llena de todo culmen de alegría, por la cual decido quedarme y estar aquí toda la vida, porque no estoy por desearte a ti, sino que estoy por amarte, y amarte es desearte todo bien, no desearte como un bien, sino querer todo bien para ti hermosa niña; gracias en serio por darme esa oportunidad aquella vez, que más que dármela fue hacer lo que el alma deseaba. Sobre tu faz espiritual puedo hablar y hablar, porque en ella contemplo lo que eres, lo que me faltaba para amarte completamente, porque de nada sirve la faz material, si no conozco la espiritual, porque no somos partes (como parte material y parte espiritual) sino que nuestro entendimiento puede abstraer (separar) cosas en las cuales no lo son separadas, en realidad no somos materia + alma, somos un compuesto de materia y alma más no dos partes, sino un compuesto, en filosofía llamado «Unidad hylemorfica». Dirás tú, ¿Por qué la faz material es más larga que la espiritual? No es que me falten palabras, es porque todo lo espiritual se resume en un TE AMO COMPLETAMENTE, porque de ti podemos hablar muchísimo, y me extendería demasiado, pero propongo algo nuevo para que tengas toda respuesta de la faz espiritual: <strong>«Mírame a los ojos y dime un "Te amo"»</strong>. 
+        </p>
+
+        <p class="reveal">
+          Y para que te emociones aún más, quise improvisar un poema (primera vez que hago uno):
+        </p>
+
+        <h3 class="letter-heading reveal">Mi Bendecido amor</h3>
+
+        <blockquote class="poem reveal">
+          <strong>Mi bendecido amor,</strong><br>
+          Que hermosa eres completamente<br>
+          Que al contemplar tu belleza<br>
+          Me asombro en cuerpo y alma<br>
+          Por ser tan bendito amor,<br>
+          Porque este amor<br>
+          No es amor cualquiera<br>
+          Sino el amor bendecido<br>
+          Por tan grandioso Dios.<br>
+          Y yo digo<br>
+          ¿Qué sería de mí sin conocer tan bendito amor?<br>
+          ¿Cómo ha de ser no poder contemplar<br>
+           A tan hermosa y bendecida, tú, mi amor?<br>
+          Desde que llegaste a mí<br>
+          Han llovido regalos de amor<br>
+          Que a pesar de lo que el malo quiere<br>
+          No puede actuar ante semejante amor,<br>
+          En ti veo todo bien que Dios bendito regaló<br>
+          Porque viendo cuán hermosa mujer<br>
+          Puedo ver lo que Dios deseó<br>
+          Y lo que Dios deseó<br>
+          Eres tú, mi bendito amor.<br>
+          Y de este amor<br>
+          No tendrá paradero el mal<br>
+          Porque de este bendito amor<br>
+          Desembocarán bendiciones<br>
+          Y bendiciones vivas también<br>
+          Como los hermosos hijos nuestros.<br>
+          Y este amor será tan duradero<br>
+          Que no se irá como polvo en el viento<br>
+          Sino que será tan bendito amor<br>
+          Que al santo cielo nos lleve.<br>
+          Por grandioso amor que te tengo<br>
+          Llegaremos a la santidad<br>
+          Porque si algo tengo claro,<br>
+          Es tan bendecido amor santo<br>
+          Que juntos abrasamos<br> 
+          Como fuego ardiente<br> 
+          Efectivo contra el enemigo.<br>
+          Gracias por ser mi bendecido amor,<br>
+          Porque por Dios y por bendecido regalo que eres<br>
+          Bendices cada segundo de mi existencia<br>
+          <strong>Mi bendecido amor.</strong><br>
+        </blockquote>
+
+        <div class="reflection reveal">
+         Digo que, para amarme y ser la mujer perfecta no se necesitan lujos, ni nada material, ni errores: simplemente <strong>amarme con todo tu ser.</strong> Gracias por estar en mi vida, mi chiquita preciosa, regalo del cielo, tú, <strong>mi bendito amor.</strong>
+        </div>
+    
+        <p class="reveal">
+          ¡Espero te haya gustado toda esta carta que hice con dedicación y mucho amor! Pero aún no termina, he preparado un álbum y una playlist, espero la disfrutes 🤍
+        </p>
+      </article>
+    </section>
+
+    <div class="section-ornament reveal" aria-hidden="true"></div>
+
+    <!-- ÁLBUM: se llena automáticamente desde ALBUM_ITEMS en script.js -->
+    <section class="album-section reveal" id="album">
+      <div class="section-header">
+        <h2 class="section-title">Nosotros 🤍</h2>
+        <p class="section-subtitle">Puedes deslizar para ver todos nuestros recuerdos; también puedes tocar el que desees para verlos más de cerca y en su resolución correspondiente</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel-track" id="albumTrack"></div>
+      </div>
+    </section>
+
+    <div class="section-ornament reveal" aria-hidden="true"></div>
+
+    <!-- PLAYLIST (.flac): se llena automáticamente desde PLAYLIST_TRACKS en script.js -->
+    <section class="playlist-section reveal" id="playlist">
+      <div class="section-header">
+        <h2 class="section-title">Playlist</h2>
+        <p class="section-subtitle">Para que cada que escuches, pienses en mí, para que sepas que donde estés yo estaré amándote 🤍</p>
+      </div>
+      <div class="playlist-grid" id="playlistGrid"></div>
+    </section>
+
+    <footer class="page-footer reveal">
+      <!-- Ejemplo: Siempre contigo, hoy y en cada estación. -->
+      Te amo, y te amaré por siempre y para siempre <strong>mi chiquita preciosa</strong>
+    </footer>
+  </main>
+
+  <!-- Lightbox del álbum -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar visor">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Anterior">&#8249;</button>
+    <div class="lightbox-stage">
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <p class="lightbox-index" id="lightboxIndex"></p>
+    </div>
+    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Siguiente">&#8250;</button>
+  </div>
+
+  <!-- Botón volver arriba -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Volver arriba">&uarr;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

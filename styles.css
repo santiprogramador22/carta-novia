@@ -1,0 +1,745 @@
+:root {
+  /* Paleta minimalista en tonos pasteles con rosado protagonista */
+  --bg-cream: #fff8f9;
+  --bg-blush: #fcebf0;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --pink-soft: #f5cfd9;
+  --pink-main: #d98aa1;
+  --pink-deep: #9e4f68;
+  --sage-soft: #a9bca9;
+  --sun-gold: #f4c96b;
+  --sun-amber: #d99b38;
+  --sun-center: #6b4423;
+  --text-main: #3d2c32;
+  --text-muted: #7b6069;
+  --border-soft: rgba(217, 138, 161, 0.28);
+  --shadow-soft: 0 12px 35px rgba(158, 79, 104, 0.08);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: radial-gradient(circle at top, #fff1f5 0%, var(--bg-cream) 48%, #fdf3f6 100%);
+  min-height: 100vh;
+  line-height: 1.85;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================================
+   PÉTALOS SUTILES DE FONDO (TULIPÁN, GIRASOL, LIRIO ROSA)
+   ===================================================== */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-petal {
+  position: absolute;
+  top: -36px;
+  --petal-w: 12px;
+  --petal-h: 18px;
+  --drift-x: 40px;
+  --rot-end: 240deg;
+  width: var(--petal-w);
+  height: var(--petal-h);
+  filter: blur(0.25px);
+  animation: driftDown linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Tulipán: silueta redondeada y cálida */
+.floating-petal.petal-tulip {
+  --petal-w: 14px;
+  --petal-h: 18px;
+  border-radius: 55% 55% 85% 85% / 45% 45% 95% 95%;
+  background: linear-gradient(180deg, #ffd6e3 0%, #f39ab6 75%, #df7a9b 100%);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.65);
+}
+
+/* Girasol: más estrecho y dorado */
+.floating-petal.petal-sunflower {
+  --petal-w: 10px;
+  --petal-h: 22px;
+  border-radius: 50% 50% 35% 35% / 75% 75% 25% 25%;
+  background: linear-gradient(180deg, #ffe79e 0%, #f4c96b 65%, #d99b38 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Lirio rosa: estilizado, alargado y con matiz perlado */
+.floating-petal.petal-lily {
+  --petal-w: 11px;
+  --petal-h: 24px;
+  border-radius: 80% 20% 80% 20% / 65% 35% 65% 35%;
+  background: linear-gradient(180deg, #fff0f6 0%, #f6b8d0 58%, #d47a9e 100%);
+  box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes driftDown {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg) scale(var(--petal-scale, 1));
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x), 108vh, 0) rotate(var(--rot-end)) scale(var(--petal-scale, 1));
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   INTRO: GIRASOL ABRIÉNDOSE
+   ===================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #fff5f8 0%, #fdeaf0 100%);
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  text-align: center;
+  padding: 2rem;
+}
+
+.sunflower {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 1.4rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sunflower:hover {
+  transform: scale(1.04);
+}
+
+.sunflower-petals {
+  position: absolute;
+  inset: 0;
+}
+
+.sunflower-petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 78px;
+  margin-left: -15px;
+  margin-top: -78px;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(180deg, #ffe08a 0%, var(--sun-gold) 55%, var(--sun-amber) 100%);
+  transform-origin: center bottom;
+  opacity: 0.96;
+  box-shadow: 0 2px 6px rgba(107, 68, 35, 0.1);
+  transform: rotate(var(--angle)) translateY(20px) scaleY(0.18);
+  transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.sunflower.is-blooming .sunflower-petal {
+  transform: rotate(var(--angle)) translateY(-10px) scaleY(1);
+}
+
+.sunflower-center {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8a5a33 0%, var(--sun-center) 70%, #4d2f16 100%);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.28), 0 6px 18px rgba(107, 68, 35, 0.25);
+  transition: transform 1.2s ease;
+}
+
+.sunflower.is-blooming .sunflower-center {
+  transform: scale(1.08);
+}
+
+.intro-hint {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--pink-deep);
+  letter-spacing: 0.04em;
+  min-height: 1.5rem;
+}
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+   ===================================================== */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 4.5rem 1.4rem 5rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================================================
+   ENCABEZADO Y CONTADOR
+   ===================================================== */
+.hero {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.hero-kicker {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pink-main);
+  margin-bottom: 0.6rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 3.8rem);
+  font-weight: 500;
+  color: var(--pink-deep);
+  line-height: 1.15;
+  margin-bottom: 2rem;
+}
+
+.counter-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 1.25rem 1rem;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+}
+
+.counter-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.counter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.2rem;
+  border-radius: 14px;
+  background: rgba(252, 235, 240, 0.55);
+}
+
+.counter-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  font-weight: 600;
+  color: var(--pink-deep);
+  line-height: 1.1;
+}
+
+.counter-unit {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* =====================================================
+   GRAN CARTA, ENCABEZADOS, POEMAS Y REFLEXIONES
+   ===================================================== */
+.letter-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  padding: clamp(1.8rem, 5vw, 3.2rem);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(6px);
+}
+
+/* Encabezados en rosa pastel para cada bloque de la carta */
+.letter-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 4.2vw, 1.72rem);
+  font-weight: 600;
+  color: var(--pink-main);
+  margin: 2.3rem 0 0.9rem;
+  padding-bottom: 0.38rem;
+  border-bottom: 1px solid var(--pink-soft);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.letter-body > .letter-heading:first-child {
+  margin-top: 0;
+}
+
+.letter-body p {
+  font-size: 1.04rem;
+  color: var(--text-main);
+  margin-bottom: 1.55rem;
+  text-align: left;
+}
+
+.letter-body p:empty {
+  display: none;
+}
+
+.poem {
+  margin: 2.3rem auto;
+  padding: 1.6rem 1.4rem;
+  max-width: 92%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 4vw, 1.52rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--pink-deep);
+  background: linear-gradient(180deg, rgba(252, 235, 240, 0.55), rgba(255, 248, 249, 0.4));
+  border-top: 1px solid var(--pink-soft);
+  border-bottom: 1px solid var(--pink-soft);
+  border-radius: 12px;
+}
+
+.reflection {
+  margin: 2.1rem 0;
+  padding: 1.25rem 1.4rem;
+  background: rgba(252, 235, 240, 0.48);
+  border-left: 3px solid var(--pink-main);
+  border-radius: 0 16px 16px 0;
+  font-style: italic;
+  color: #5a3c46;
+}
+
+.divider {
+  text-align: center;
+  color: var(--pink-main);
+  margin: 2rem 0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.section-ornament {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pink-main), transparent);
+  margin: 3.8rem auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-weight: 500;
+  color: var(--pink-deep);
+  margin-bottom: 0.35rem;
+}
+
+.section-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* =====================================================
+   ÁLBUM: CARRUSEL DESLIZABLE
+   ===================================================== */
+.carousel-wrapper {
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.4rem 0.2rem 1.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink-soft) transparent;
+}
+
+.carousel-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.carousel-track::-webkit-scrollbar-thumb {
+  background: var(--pink-soft);
+  border-radius: 999px;
+}
+
+.album-card {
+  flex: 0 0 84%;
+  max-width: 360px;
+  scroll-snap-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.album-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 38px rgba(158, 79, 104, 0.14);
+}
+
+.album-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-blush);
+  overflow: hidden;
+}
+
+.album-media-wrap img,
+.album-media-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(61, 44, 50, 0.58);
+  color: #fff;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.album-caption {
+  padding: 1rem 1.15rem 1.2rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+/* =====================================================
+   LIGHTBOX
+   ===================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(34, 21, 26, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-stage {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lightbox-media {
+  width: 100%;
+  max-height: 68vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.lightbox-media img,
+.lightbox-media video {
+  max-width: 100%;
+  max-height: 68vh;
+  border-radius: 18px;
+  object-fit: contain;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-caption {
+  margin-top: 1.1rem;
+  color: #f9edf1;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+.lightbox-index {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: rgba(249, 237, 241, 0.6);
+  letter-spacing: 0.1em;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lightbox-nav.prev { left: 10px; }
+.lightbox-nav.next { right: 10px; }
+
+/* =====================================================
+   PLAYLIST (.flac)
+   ===================================================== */
+.playlist-grid {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.track-card {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 1rem;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 0.95rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.track-card.is-playing {
+  border-color: var(--pink-main);
+  transform: translateY(-2px);
+}
+
+.track-cover-btn {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  background: var(--bg-blush);
+  flex-shrink: 0;
+}
+
+.track-cover-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.track-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(61, 44, 50, 0.32);
+  color: #fff;
+  font-size: 1.35rem;
+  transition: background 0.25s ease;
+}
+
+.track-card.is-playing .track-play-overlay {
+  background: rgba(158, 79, 104, 0.48);
+}
+
+.track-info {
+  min-width: 0;
+}
+
+.track-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--pink-deep);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.track-progress {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  outline: none;
+  cursor: pointer;
+}
+
+.track-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--pink-deep);
+  cursor: pointer;
+}
+
+.track-progress::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pink-deep);
+  cursor: pointer;
+}
+
+.track-progress::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+}
+
+.track-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* =====================================================
+   PIE Y BOTÓN VOLVER ARRIBA
+   ===================================================== */
+.page-footer {
+  text-align: center;
+  margin-top: 4rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--pink-deep);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 900;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--pink-deep);
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
