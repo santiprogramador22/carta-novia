@@ -1,13 +1,13 @@
-ï»¿/* =====================================================================
-   CONFIGURACIÃ“N PERSONALIZABLE
+/* =====================================================================
+   CONFIGURACIÓN PERSONALIZABLE
    Solo tienes que editar estos datos: fecha, fotos/videos y canciones.
    ===================================================================== */
 
-// 1. Fecha de inicio de la relaciÃ³n (AÃ±o, Mes-1, DÃ­a, Hora, Min, Seg)
+// 1. Fecha de inicio de la relación (Año, Mes-1, Día, Hora, Min, Seg)
 //    1 de junio de 2026 => mes 5 (porque enero es 0)
 const START_DATE = new Date(2026, 5, 1, 0, 0, 0);
 
-// 2. Ãlbum (puedes agregar tantos elementos como quieras)
+// 2. Álbum (puedes agregar tantos elementos como quieras)
 //    type: "image" o "video"
 //    Ejemplo:
 //    {
@@ -120,53 +120,53 @@ const ALBUM_ITEMS = [
   { type: "image", src: "assets/fotos/foto102.jpg" },
   { type: "image", src: "assets/fotos/foto103.jpg" },
   { type: "image", src: "assets/fotos/foto104.jpg" },
-  { type: "video", src: "assets/videos/video1.mp3" },
-  { type: "video", src: "assets/videos/video2.mp3" },
-  { type: "video", src: "assets/videos/video3.mp3" },
-  { type: "video", src: "assets/videos/video4.mp3" },
-  { type: "video", src: "assets/videos/video5.mp3" },
-  { type: "video", src: "assets/videos/video6.mp3" },
-  { type: "video", src: "assets/videos/video7.mp3" },
-  { type: "video", src: "assets/videos/video8.mp3" },
-  { type: "video", src: "assets/videos/video9.mp3" },
-  { type: "video", src: "assets/videos/video10.mp3" },
-  { type: "video", src: "assets/videos/video11.mp3" },
-  { type: "video", src: "assets/videos/video12.mp3" },
-  { type: "video", src: "assets/videos/video13.mp3" },
-  { type: "video", src: "assets/videos/video14.mp3" },
-  { type: "video", src: "assets/videos/video15.mp3" },
-  { type: "video", src: "assets/videos/video16.mp3" },
-  { type: "video", src: "assets/videos/video17.mp3" },
-  { type: "video", src: "assets/videos/video18.mp3" },
-  { type: "video", src: "assets/videos/video19.mp3" },
-  { type: "video", src: "assets/videos/video20.mp3" },
-  { type: "video", src: "assets/videos/video21.mp3" },
-  { type: "video", src: "assets/videos/video22.mp3" },
-  { type: "video", src: "assets/videos/video23.mp3" },
-  { type: "video", src: "assets/videos/video24.mp3" },
-  { type: "video", src: "assets/videos/video25.mp3" },
-  { type: "video", src: "assets/videos/video26.mp3" },
-  { type: "video", src: "assets/videos/video27.mp3" },
-  { type: "video", src: "assets/videos/video28.mp3" },
-  { type: "video", src: "assets/videos/video29.mp3" },
-  { type: "video", src: "assets/videos/video30.mp3" },
-  { type: "video", src: "assets/videos/video31.mp3" },
-  { type: "video", src: "assets/videos/video32.mp3" },
-  { type: "video", src: "assets/videos/video33.mp3" },
-  { type: "video", src: "assets/videos/video34.mp3" },
+  { type: "video", src: "assets/videos/video1.mp4" },
+  { type: "video", src: "assets/videos/video2.mp4" },
+  { type: "video", src: "assets/videos/video3.mp4" },
+  { type: "video", src: "assets/videos/video4.mp4" },
+  { type: "video", src: "assets/videos/video5.mp4" },
+  { type: "video", src: "assets/videos/video6.mp4" },
+  { type: "video", src: "assets/videos/video7.mp4" },
+  { type: "video", src: "assets/videos/video8.mp4" },
+  { type: "video", src: "assets/videos/video9.mp4" },
+  { type: "video", src: "assets/videos/video10.mp4" },
+  { type: "video", src: "assets/videos/video11.mp4" },
+  { type: "video", src: "assets/videos/video12.mp4" },
+  { type: "video", src: "assets/videos/video13.mp4" },
+  { type: "video", src: "assets/videos/video14.mp4" },
+  { type: "video", src: "assets/videos/video15.mp4" },
+  { type: "video", src: "assets/videos/video16.mp4" },
+  { type: "video", src: "assets/videos/video17.mp4" },
+  { type: "video", src: "assets/videos/video18.mp4" },
+  { type: "video", src: "assets/videos/video19.mp4" },
+  { type: "video", src: "assets/videos/video20.mp4" },
+  { type: "video", src: "assets/videos/video21.mp4" },
+  { type: "video", src: "assets/videos/video22.mp4" },
+  { type: "video", src: "assets/videos/video23.mp4" },
+  { type: "video", src: "assets/videos/video24.mp4" },
+  { type: "video", src: "assets/videos/video25.mp4" },
+  { type: "video", src: "assets/videos/video26.mp4" },
+  { type: "video", src: "assets/videos/video27.mp4" },
+  { type: "video", src: "assets/videos/video28.mp4" },
+  { type: "video", src: "assets/videos/video29.mp4" },
+  { type: "video", src: "assets/videos/video30.mp4" },
+  { type: "video", src: "assets/videos/video31.mp4" },
+  { type: "video", src: "assets/videos/video32.mp4" },
+  { type: "video", src: "assets/videos/video33.mp4" },
+  { type: "video", src: "assets/videos/video34.mp4" },
 ];
 
 // 3. Playlist (.flac locales)
 //    Ejemplo:
 //    {
 //      title: "Nombre del tema",
-//      artist: "IntÃ©rprete",
+//      artist: "Intérprete",
 //      cover: "assets/portadas/portada-01.jpg",
 //      src: "assets/musica/cancion-01.flac"
 //    }
 const PLAYLIST_TRACKS = [
   {
-    title: "Mi BendiciÃ³n",
+    title: "Mi Bendición",
     artist: "Juan Luis Guerra",
     cover: "assets/portadas/portada1.jpg",
     src: "assets/musica/cancion1.flac"
@@ -191,7 +191,7 @@ const PLAYLIST_TRACKS = [
   },
   {
     title: "My One And Only Love",
-    artist: "(feat. NatÃ¡lia Lafourcade & Silvana Estrada) â€“ Mon Laferte",
+    artist: "(feat. Natália Lafourcade & Silvana Estrada) – Mon Laferte",
     cover: "assets/portadas/portada5.jpg",
     src: "assets/musica/cancion5.flac"
   },
@@ -217,7 +217,7 @@ const PLAYLIST_TRACKS = [
 ];
 
 /* =====================================================================
-   1. ANIMACIÃ“N INICIAL: GIRASOL ABRIÃ‰NDOSE
+   1. ANIMACIÓN INICIAL: GIRASOL ABRIÉNDOSE
    ===================================================================== */
 const introOverlay = document.getElementById("introOverlay");
 const sunflower = document.getElementById("sunflower");
@@ -246,7 +246,7 @@ sunflower.addEventListener("keydown", (e) => {
 setTimeout(closeIntro, 2800);
 
 /* =====================================================================
-   2. PÃ‰TALOS SUTILES FLOTANDO (TULIPANES, GIRASOLES Y LIRIOS ROSAS)
+   2. PÉTALOS SUTILES FLOTANDO (TULIPANES, GIRASOLES Y LIRIOS ROSAS)
    ===================================================================== */
 const ambientLayer = document.getElementById("ambientLayer");
 const PETAL_TYPES = ["petal-tulip", "petal-sunflower", "petal-lily"];
@@ -293,7 +293,7 @@ updateCounter();
 setInterval(updateCounter, 1000);
 
 /* =====================================================================
-   4. APARICIÃ“N SUAVE AL HACER SCROLL
+   4. APARICIÓN SUAVE AL HACER SCROLL
    ===================================================================== */
 const observer = new IntersectionObserver(
   (entries) => {
@@ -309,7 +309,7 @@ const observer = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 /* =====================================================================
-   5. ÃLBUM (CARRUSEL) + VISTA DE ENFOQUE (LIGHTBOX)
+   5. ÁLBUM (CARRUSEL) + VISTA DE ENFOQUE (LIGHTBOX)
    ===================================================================== */
 const albumTrack = document.getElementById("albumTrack");
 const lightbox = document.getElementById("lightbox");
@@ -456,7 +456,7 @@ PLAYLIST_TRACKS.forEach((track) => {
 
   const overlay = document.createElement("span");
   overlay.className = "track-play-overlay";
-  overlay.textContent = "â–¶";
+  overlay.textContent = "?";
 
   coverBtn.appendChild(coverImg);
   coverBtn.appendChild(overlay);
@@ -512,7 +512,7 @@ PLAYLIST_TRACKS.forEach((track) => {
 
   audio.addEventListener("ended", () => {
     card.classList.remove("is-playing");
-    overlay.textContent = "â–¶";
+    overlay.textContent = "?";
     progress.value = 0;
     curTime.textContent = "0:00";
   });
@@ -529,7 +529,7 @@ PLAYLIST_TRACKS.forEach((track) => {
     audioInstances.forEach((inst) => {
       inst.audio.pause();
       inst.card.classList.remove("is-playing");
-      inst.overlay.textContent = "â–¶";
+      inst.overlay.textContent = "?";
     });
 
     if (!wasPlaying) {
@@ -540,21 +540,21 @@ PLAYLIST_TRACKS.forEach((track) => {
         playPromise
           .then(() => {
             card.classList.add("is-playing");
-            overlay.textContent = "âšâš";
+            overlay.textContent = "??";
           })
           .catch((err) => {
-            console.warn("No se pudo reproducir la canciÃ³n:", err);
+            console.warn("No se pudo reproducir la canción:", err);
           });
       } else {
         card.classList.add("is-playing");
-        overlay.textContent = "âšâš";
+        overlay.textContent = "??";
       }
     }
   });
 });
 
 /* =====================================================================
-   7. BOTÃ“N VOLVER ARRIBA SUAVEMENTE
+   7. BOTÓN VOLVER ARRIBA SUAVEMENTE
    ===================================================================== */
 const backToTop = document.getElementById("backToTop");
 window.addEventListener("scroll", () => {
